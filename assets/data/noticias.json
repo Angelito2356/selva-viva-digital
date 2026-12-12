@@ -109,5 +109,27 @@
     "enlaceExterno": "https://youtu.be/IQQU0bLBd0o",
     "fecha": "2026-09-25",
     "autor": "Angel Arregui · Selva Viva Digital / ADN Medio Digital"
+  },
+  {
+    "id": "obras-publicas-suspension-atencion-diciembre-2026",
+    "categoria": "GAD Municipal",
+    "colorCategoria": "verde",
+    "formato": "Noticia Local",
+    "colorFormato": "verde",
+    "destacada": false,
+    "titulo": "Obras Públicas de Loreto suspende la atención al público, pero sus trabajos y servicios continúan",
+    "resumen": "La medida rige del 8 al 31 de diciembre de 2026 y no detiene las obras en ejecución. Los demás departamentos atienden con normalidad.",
+    "cuerpo": [
+      "La Dirección de Gestión de Obras Públicas y Mantenimiento del GAD Municipal del Cantón Loreto informó que suspende temporalmente la atención al público desde el martes 8 hasta este jueves 31 de diciembre de 2026.",
+      "Según el comunicado, la medida responde a la necesidad de cumplir con las actividades administrativas, técnicas y operativas del cierre del ejercicio fiscal 2026, así como con la preparación y planificación del período fiscal 2027.",
+      "La suspensión es únicamente de la atención al público. Los trabajos y los servicios que Obras Públicas tiene en ejecución no se detienen.",
+      "Los demás departamentos que brindan atención ciudadana, como Agua Potable, Ambiente, Registro de la Propiedad y Recaudación, continúan atendiendo con normalidad.",
+      "La recepción de documentos se realiza por medio de Secretaría General, que también mantiene su atención habitual."
+    ],
+    "imagen": "assets/img/gadml/suspension-atencion-obras-publicas.jpg",
+    "imagenCompleta": true,
+    "video": "",
+    "fecha": "2026-12-12",
+    "autor": "Angel Arregui · Selva Viva Digital"
   }
 ]

@@ -61,7 +61,7 @@ function tarjetaHTML(n, { media = true } = {}) {
   const abrir = externo ? ' target="_blank" rel="noopener"' : '';
   const mediaHTML = media
     ? `
-      <a class="tarjeta__media" href="${href}"${abrir}>
+      <a class="tarjeta__media${n.imagenCompleta ? ' tarjeta__media--completa' : ''}" href="${href}"${abrir}>
         ${n.video && !externo
           ? `<img src="https://i.ytimg.com/vi/${n.video}/hqdefault.jpg" alt="${n.titulo}" loading="lazy" onerror="this.onerror=null;this.src='${n.imagen}'">`
           : `<img src="${n.imagen}" alt="${n.titulo}" loading="lazy">`}
@@ -269,7 +269,7 @@ function iniciarReportaje(noticias) {
         <span>${noticia.autor}</span>
       </p>
     </div>
-    <div class="articulo-hero__media">${mediaHTML}</div>
+    <div class="articulo-hero__media${noticia.imagenCompleta ? ' articulo-hero__media--completa' : ''}">${mediaHTML}</div>
   `;
 
   const cuerpoEl = document.querySelector('[data-articulo-cuerpo]');

@@ -1246,3 +1246,7 @@ a:hover > .play-badge { transform: scale(1.08); }
 .texto-legal li { margin-bottom: 8px; }
 .texto-legal a { text-decoration: underline; text-underline-offset: 3px; }
 .texto-legal__fecha { color: var(--tinta-suave); font-size: 0.92rem; }
+
+/* Comunicados y afiches: la imagen se ve completa, sin recortes */
+.tarjeta__media--completa img { object-fit: contain; }
+.articulo-hero__media--completa img { aspect-ratio: auto; height: auto; max-width: 640px; margin: 0 auto; display: block; }
