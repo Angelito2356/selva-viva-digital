@@ -1,7 +1,8 @@
 // SELVA VIVA DIGITAL — voces.js
 // Reproductor + carrusel de entrevistas de "Voces de la Selva".
-// Lee assets/data/voces.json (la primera entrevista es la más reciente).
-// Para agregar una nueva: súbela a YouTube y añade una línea AL PRINCIPIO de voces.json.
+// Las entrevistas aparecen solas: basta con que el video de YouTube sea público
+// y tenga "Voces de la Selva" o "Momento Político" en el título.
+// (voces.json sigue sirviendo para agregar a mano las que no cumplan eso.)
 
 document.addEventListener('DOMContentLoaded', async () => {
   const cont = document.querySelector('[data-voces]');
@@ -12,14 +13,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const fichaFecha = cont.querySelector('[data-voces-fecha]');
   const fichaEnlace = cont.querySelector('[data-voces-enlace]');
 
-  let episodios;
-  try {
-    const resp = await fetch('assets/data/voces.json', { cache: 'no-cache' });
-    episodios = await resp.json();
-  } catch (e) {
-    return; // si falla, queda el video por defecto del HTML
-  }
-  if (!Array.isArray(episodios) || episodios.length === 0) return;
+  const { voces: episodios } = await window.SelvaVideos.cargar();
+  if (episodios.length === 0) return; // queda el video por defecto del HTML
 
   const formatoFecha = new Intl.DateTimeFormat('es-EC', { day: 'numeric', month: 'long', year: 'numeric' });
   const fechaLegible = (iso) => {

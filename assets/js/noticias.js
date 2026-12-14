@@ -15,13 +15,14 @@ const MESES = [
 ];
 
 // Orden y títulos de las secciones por formato en portada y archivo.
-const FORMATOS_ORDEN = ['Reportaje', 'Entrevista', 'Cobertura', 'Noticia Local', 'Producción Audiovisual'];
+const FORMATOS_ORDEN = ['Reportaje', 'Entrevista', 'Cobertura', 'Noticia Local', 'Producción Audiovisual', 'Reporte en vivo'];
 const FORMATO_TITULO = {
   'Reportaje': 'Reportajes',
   'Entrevista': 'Entrevistas',
   'Cobertura': 'Coberturas',
   'Noticia Local': 'Noticias Locales',
-  'Producción Audiovisual': 'Producción Audiovisual'
+  'Producción Audiovisual': 'Producción Audiovisual',
+  'Reporte en vivo': 'Reportes en vivo'
 };
 const FORMATO_SLUG = {
   'Reportaje': 'reportaje',
@@ -302,43 +303,58 @@ function iniciarReportaje(noticias) {
 }
 
 /**
- * Las entrevistas de "Voces de la Selva" viven en voces.json. Aquí se
- * convierten en tarjetas para que el filtro "Entrevistas" de la página de
- * noticias muestre TODAS (cada una abre su video en YouTube). Si una
- * entrevista ya tiene nota propia en noticias.json, no se repite.
+ * Entrevistas de "Voces de la Selva" y reportes en vivo (ver videos-datos.js),
+ * convertidos en tarjetas. Si un video ya tiene nota en noticias.json, no se repite.
  */
-async function obtenerEntrevistasVoces(noticias) {
-  try {
-    const resp = await fetch('assets/data/voces.json', { cache: 'no-cache' });
-    if (!resp.ok) return [];
-    const episodios = await resp.json();
-    const yaEstan = new Set(noticias.map((n) => n.video).filter(Boolean));
-    return episodios
-      .filter((ep) => ep && ep.id && !yaEstan.has(ep.id))
+async function obtenerTarjetasVideos(noticias) {
+  const { voces, reportes } = await window.SelvaVideos.cargar();
+  const yaEstan = new Set(noticias.map((n) => n.video).filter(Boolean));
+
+  const tarjetas = (lista, datos) =>
+    lista
+      .filter((ep) => !yaEstan.has(ep.id))
       .map((ep) => ({
-        id: `voces-${ep.id}`,
-        categoria: 'Voces de la Selva',
-        colorCategoria: 'musgo',
-        formato: 'Entrevista',
-        colorFormato: 'lima',
-        titulo: ep.titulo,
-        resumen: 'Programa Voces de la Selva. Mira la entrevista completa en nuestro canal de YouTube.',
+        ...datos,
+        id: `video-${ep.id}`,
+        titulo: window.SelvaVideos.esc(ep.titulo),
         imagen: `https://i.ytimg.com/vi/${ep.id}/hqdefault.jpg`,
         video: ep.id,
         enlaceExterno: `https://youtu.be/${ep.id}`,
-        fecha: ep.fecha,
-        autor: 'Voces de la Selva · Selva Viva Digital'
+        fecha: ep.fecha
       }));
-  } catch (e) {
-    return [];
-  }
+
+  return [
+    ...tarjetas(voces, {
+      categoria: 'Voces de la Selva', colorCategoria: 'musgo', formato: 'Entrevista', colorFormato: 'lima',
+      resumen: 'Programa Voces de la Selva. Mira la entrevista completa en nuestro canal de YouTube.',
+      autor: 'Voces de la Selva · Selva Viva Digital'
+    }),
+    ...tarjetas(reportes, {
+      categoria: 'En vivo', colorCategoria: 'musgo', formato: 'Reporte en vivo', colorFormato: 'rojo',
+      resumen: 'Transmitido en vivo. Mira el reporte completo en nuestro canal de YouTube.',
+      autor: 'Selva Viva Digital'
+    })
+  ];
+}
+
+/** Bloque "Reportes en vivo" (portada y página En Vivo). Se oculta si no hay ninguno. */
+async function iniciarReportes(noticias) {
+  const seccion = document.querySelector('[data-reportes]');
+  if (!seccion) return;
+  const reportes = (await obtenerTarjetasVideos(noticias))
+    .filter((n) => n.formato === 'Reporte en vivo')
+    .slice(0, 3);
+  if (reportes.length === 0) return;
+  seccion.querySelector('[data-reportes-grid]').innerHTML = reportes.map((n) => tarjetaHTML(n)).join('');
+  seccion.hidden = false;
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
   const noticias = await obtenerNoticias();
   iniciarTicker(noticias);
   iniciarInicio(noticias);
-  const entrevistas = document.querySelector('[data-grid-noticias]') ? await obtenerEntrevistasVoces(noticias) : [];
-  iniciarPaginaNoticias([...noticias, ...entrevistas].sort((a, b) => new Date(b.fecha) - new Date(a.fecha)));
   iniciarReportaje(noticias);
+  iniciarReportes(noticias);
+  const videos = document.querySelector('[data-grid-noticias]') ? await obtenerTarjetasVideos(noticias) : [];
+  iniciarPaginaNoticias([...noticias, ...videos].sort((a, b) => new Date(b.fecha) - new Date(a.fecha)));
 });
