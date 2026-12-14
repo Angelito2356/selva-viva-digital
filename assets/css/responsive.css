@@ -101,8 +101,8 @@
 /* ---- Tagline "El Pulso Amazónico" visible también en celular ---- */
 @media (max-width: 899px) {
   .nav__marca { gap: 10px; min-width: 0; }
-  .nav__marca .nav__tagline { display: inline-block; font-size: 0.86rem; padding-left: 10px; white-space: nowrap; }
+  .nav__marca .nav__tagline { display: inline-block; font-size: 1.02rem; padding-left: 10px; white-space: nowrap; }
 }
 @media (max-width: 360px) {
-  .nav__marca .nav__tagline { font-size: 0.74rem; padding-left: 8px; }
+  .nav__marca .nav__tagline { font-size: 0.86rem; padding-left: 8px; }
 }
