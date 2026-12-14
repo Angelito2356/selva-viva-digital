@@ -248,10 +248,16 @@ a:hover { color: var(--hoja); text-decoration: underline; }
 .nav__marca .nav__tagline {
   font-family: var(--fuente-lectura);
   font-style: italic;
-  font-size: 1rem;
-  color: var(--tinta-suave);
-  border-left: 2px solid var(--linea);
-  padding-left: 12px;
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--selva);
+  border-left: 2px solid var(--hoja-viva);
+  padding: 4px 0 4px 14px;
+  /* baja un poco el lema para centrarlo con las letras del logo (la hoja sobresale arriba) */
+  position: relative;
+  top: 4px;
+  white-space: nowrap;
   display: none;
 }
 
