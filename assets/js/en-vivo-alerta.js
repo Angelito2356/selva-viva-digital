@@ -1,6 +1,9 @@
 // SELVA VIVA DIGITAL — en-vivo-alerta.js
-// Avisos de transmisión en vivo, controlados por horario desde
-// assets/data/en-vivo.json. Sin tocar nada el día del evento:
+// Avisos de transmisión en vivo. Se encienden de dos formas:
+//   1. Automática: /api/en-vivo detecta si el canal de YouTube está en vivo
+//      (se revisa cada minuto; no hay que editar ni publicar nada).
+//   2. Por horario, desde assets/data/en-vivo.json (anuncio previo, o para
+//      transmisiones que no salen por YouTube):
 //
 //   {
 //     "activo": true,                              interruptor general (false = todo apagado)
@@ -19,15 +22,15 @@
 // "desde"/"hasta" vacíos y pon "activo": true.
 
 (async function () {
-  let cfg;
+  let cfg = {};
   try {
     const resp = await fetch('assets/data/en-vivo.json', { cache: 'no-cache' });
-    if (!resp.ok) return;
-    cfg = await resp.json();
+    if (resp.ok) cfg = (await resp.json()) || {};
   } catch (e) {
-    return;
+    cfg = {};
   }
-  if (!cfg || cfg.activo !== true) return;
+  const manual = cfg.activo === true;
+  let auto = null; // datos de YouTube cuando el canal está en vivo
 
   const analizar = (v) => (v ? Date.parse(v) : NaN);
   const inicio = analizar(cfg.inicio);
@@ -35,10 +38,12 @@
   const hasta = analizar(cfg.hasta) || null;
   const anunciarMs = (Number(cfg.anunciarHoras) > 0 ? Number(cfg.anunciarHoras) : 72) * 3600 * 1000;
   const enlace = cfg.enlace || 'en-vivo.html';
-  const titulo = cfg.titulo || 'Transmisión en vivo';
-  const descripcion = cfg.descripcion || '';
+  let titulo = cfg.titulo || 'Transmisión en vivo';
+  let descripcion = cfg.descripcion || '';
 
   const estado = () => {
+    if (auto) return 'vivo';
+    if (!manual) return 'oculto';
     const ahora = Date.now();
     if (hasta && ahora > hasta) return 'fin';
     if (!desde || ahora >= desde) return 'vivo';
@@ -127,22 +132,48 @@
     }
   }
 
+  const quitar = () => {
+    document.querySelectorAll('.topbar__envivo, .envivo-flotante, .envivo-franja').forEach((n) => n.remove());
+    franja = null;
+  };
+
   let ultimo = null;
   function actualizar() {
     const e = estado();
-    if (e !== ultimo) {
-      ultimo = e;
+    const enHorario = manual && desde && Date.now() >= desde && (!hasta || Date.now() <= hasta);
+    // En vivo: manda el texto del horario si está vigente; si no, el título de YouTube.
+    if (auto && !enHorario) {
+      titulo = auto.titulo || 'Transmisión en vivo';
+      descripcion = '';
+    } else {
+      titulo = cfg.titulo || 'Transmisión en vivo';
+      descripcion = cfg.descripcion || '';
+    }
+    const clave = `${e}|${titulo}`;
+    if (clave !== ultimo) {
+      ultimo = clave;
+      quitar();
       if (e === 'vivo') { mostrarVivo(); pintarFranja('vivo'); }
       else if (e === 'proxima') { pintarFranja('proxima'); }
-      else {
-        document.querySelectorAll('.topbar__envivo, .envivo-flotante, .envivo-franja').forEach((n) => n.remove());
-        franja = null;
-      }
     }
     if (e === 'proxima' && cuenta.el && desde) cuenta.el.textContent = formatoCuenta(desde - Date.now());
-    if (e === 'fin' && reloj) clearInterval(reloj);
   }
-  let reloj = null;
+
+  async function consultarYouTube() {
+    if (document.hidden) return;
+    try {
+      const resp = await fetch('/api/en-vivo');
+      if (!resp.ok) return;
+      const datos = await resp.json();
+      if (datos.estado === 'error') return; // ante un fallo puntual, se conserva lo último
+      auto = datos.live ? datos : null;
+      actualizar();
+    } catch (e) { /* sin conexión o sin función (Live Server): sigue el horario */ }
+  }
+
   actualizar();
-  reloj = setInterval(actualizar, 1000);
+  setInterval(actualizar, 1000);
+  consultarYouTube();
+  setInterval(consultarYouTube, 60000);
+  document.addEventListener('visibilitychange', consultarYouTube);
 })();
