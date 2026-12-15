@@ -131,5 +131,26 @@
     "video": "",
     "fecha": "2026-12-12",
     "autor": "Angel Arregui · Selva Viva Digital"
+  },
+  {
+    "id": "aulas-patios-educacion-inicial-492-instituciones",
+    "categoria": "Educación",
+    "colorCategoria": "lima",
+    "formato": "Noticia Local",
+    "colorFormato": "verde",
+    "destacada": false,
+    "titulo": "Aulas para explorar y patios para jugar: equiparán 492 instituciones de educación inicial",
+    "resumen": "El Ministerio de Educación invierte USD 3,3 millones en mobiliario y juegos exteriores para escuelas fiscales del país.",
+    "cuerpo": [
+      "El Gobierno Nacional, a través del Ministerio de Educación, Deporte y Cultura (MINEDEC), informó que invierte USD 3,3 millones en mobiliario y juegos exteriores para instituciones educativas fiscales de todo el país.",
+      "En total, 492 instituciones recibirán mobiliario y 214 de ellas contarán además con juegos exteriores.",
+      "La dotación beneficiará a 34.288 niñas y niños de 3 y 4 años, a más de 12.000 docentes y a cerca de 30.000 familias.",
+      "La iniciativa es parte del proyecto Transformación Educativa de Educación Inicial (PTEEI) y busca crear ambientes seguros, inclusivos y estimulantes, donde los más pequeños aprendan jugando.",
+      "Fuente: <a href=\"https://educacion.gob.ec/aulas-para-explorar-y-patios-para-jugar-gobierno-nacional-equipa-492-instituciones-educativas/\" target=\"_blank\" rel=\"noopener\">Ministerio de Educación, Deporte y Cultura</a>."
+    ],
+    "imagen": "assets/img/noticias/educacion-inicial-mobiliario.jpg",
+    "video": "",
+    "fecha": "2026-12-15",
+    "autor": "Angel Arregui · Selva Viva Digital"
   }
 ]
