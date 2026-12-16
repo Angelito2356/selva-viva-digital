@@ -15,8 +15,13 @@
   @keyframes navidad-titilar { 50% { opacity: .4; box-shadow: none; } }
   .hero-video, .sobre-franja { background: transparent; }
   .hero-video__texto p { color: #243f38; }
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .26;
-    background: url("assets/img/navidad-fondo.webp?v=2") center / cover no-repeat; }
+  .hero-video__texto, .seccion-canal__cabecera { background: rgba(255, 255, 255, .9); border-radius: 18px; padding: 22px; }
+  .seccion-canal__cabecera { padding: 14px 20px; }
+  .categorias-pill { row-gap: 10px; }
+  .hero-video > .contenedor:not(.hero-video__grid):not(.categorias-pill) { background: rgba(255, 255, 255, .92); border-radius: 18px; padding-top: 22px; padding-bottom: 22px; }
+  .texto-legal, .articulo-cuerpo-seccion, .pagina-404 { background: rgba(255, 255, 255, .93); border-radius: 18px; padding-top: 24px; padding-bottom: 24px; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+    background: url("assets/img/navidad-fondo.webp?v=3") center top / cover no-repeat; }
   .navidad-saludo { display: flex; align-items: flex-end; justify-content: center; height: clamp(124px, 15vw, 190px);
     padding: 0 16px 8px; text-align: center; color: #fff; font-weight: 800; font-size: 1.2rem; text-shadow: 0 2px 6px rgba(0, 0, 0, .95);
     background: url("assets/img/navidad-franja.webp?v=2") center 45% / cover no-repeat; }
