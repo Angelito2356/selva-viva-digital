@@ -1,4 +1,4 @@
-// SELVA VIVA DIGITAL — decoración navideña (fondo, rama con luces, luciérnagas, gorrito y saludo).
+// SELVA VIVA DIGITAL — decoración navideña (fondo, franja con luces, luciérnagas, gorrito y saludo).
 // Se quita sola el 7 de enero de 2027. Para quitarla antes, borra la línea
 // <script src="assets/js/navidad.js"> de las páginas.
 (function () {
@@ -15,16 +15,13 @@
   @keyframes navidad-titilar { 50% { opacity: .4; box-shadow: none; } }
   .hero-video, .sobre-franja { background: transparent; }
   .hero-video__texto p { color: #243f38; }
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .2;
-    background: url("assets/img/navidad-fondo.webp") center / cover no-repeat; }
-  .navidad-saludo { display: flex; align-items: center; justify-content: center; min-height: 96px; padding: 22px 16px 8px; text-align: center;
-    color: #fff; font-weight: 800; font-size: 1.15rem; text-shadow: 0 2px 6px rgba(0, 0, 0, .9);
-    background: url("assets/img/navidad-rama.webp") left top / auto 100% no-repeat,
-      url("assets/img/navidad-rama-der.webp") right top / auto 100% no-repeat, #2b211c; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .26;
+    background: url("assets/img/navidad-fondo.webp?v=2") center / cover no-repeat; }
+  .navidad-saludo { display: flex; align-items: flex-end; justify-content: center; height: clamp(124px, 15vw, 190px);
+    padding: 0 16px 8px; text-align: center; color: #fff; font-weight: 800; font-size: 1.2rem; text-shadow: 0 2px 6px rgba(0, 0, 0, .95);
+    background: url("assets/img/navidad-franja.webp?v=2") center 45% / cover no-repeat; }
   @media (max-width: 700px) {
-    body::before { background-position: left center; }
-    .navidad-saludo { font-size: .98rem; padding-left: 44px; padding-right: 44px;
-      background-size: auto 100%, auto 70%, auto; }
+    .navidad-saludo { font-size: .98rem; }
   }
   .navidad-luciernaga { position: fixed; z-index: 80; width: 5px; height: 5px; border-radius: 50%; background: #ffe27a;
     box-shadow: 0 0 10px 4px rgba(255, 210, 70, .65); pointer-events: none; opacity: 0; animation: navidad-volar var(--t) ease-in-out infinite; }
