@@ -1,4 +1,4 @@
-// SELVA VIVA DIGITAL — decoración navideña (luces, luciérnagas, gorrito y saludo).
+// SELVA VIVA DIGITAL — decoración navideña (fondo, rama con luces, luciérnagas, gorrito y saludo).
 // Se quita sola el 7 de enero de 2027. Para quitarla antes, borra la línea
 // <script src="assets/js/navidad.js"> de las páginas.
 (function () {
@@ -13,8 +13,19 @@
   .navidad-luces i { position: relative; top: 4px; width: 8px; height: 12px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
     background: var(--c); box-shadow: 0 0 9px 2px var(--c); animation: navidad-titilar 2.4s ease-in-out infinite; }
   @keyframes navidad-titilar { 50% { opacity: .4; box-shadow: none; } }
-  .navidad-saludo { background: linear-gradient(90deg, #8e1f24, #b3282d 50%, #8e1f24); color: #fff; text-align: center;
-    font-weight: 700; font-size: .92rem; padding: 22px 16px 8px; }
+  .hero-video, .sobre-franja { background: transparent; }
+  .hero-video__texto p { color: #243f38; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .2;
+    background: url("assets/img/navidad-fondo.webp") center / cover no-repeat; }
+  .navidad-saludo { display: flex; align-items: center; justify-content: center; min-height: 96px; padding: 22px 16px 8px; text-align: center;
+    color: #fff; font-weight: 800; font-size: 1.15rem; text-shadow: 0 2px 6px rgba(0, 0, 0, .9);
+    background: url("assets/img/navidad-rama.webp") left top / auto 100% no-repeat,
+      url("assets/img/navidad-rama-der.webp") right top / auto 100% no-repeat, #2b211c; }
+  @media (max-width: 700px) {
+    body::before { background-position: left center; }
+    .navidad-saludo { font-size: .98rem; padding-left: 44px; padding-right: 44px;
+      background-size: auto 100%, auto 70%, auto; }
+  }
   .navidad-luciernaga { position: fixed; z-index: 80; width: 5px; height: 5px; border-radius: 50%; background: #ffe27a;
     box-shadow: 0 0 10px 4px rgba(255, 210, 70, .65); pointer-events: none; opacity: 0; animation: navidad-volar var(--t) ease-in-out infinite; }
   @keyframes navidad-volar { 0%, 100% { opacity: 0; transform: translate(0, 0); } 25% { opacity: .9; }
@@ -47,7 +58,7 @@
 
     const saludo = document.createElement('div');
     saludo.className = 'navidad-saludo';
-    saludo.textContent = '🎄 ¡Felices fiestas desde el corazón de la Amazonía! ✨';
+    saludo.textContent = '¡Feliz Navidad desde el corazón de la Amazonía!';
     nav.after(saludo);
   }
 
@@ -57,7 +68,7 @@
       '<svg class="navidad-gorro" viewBox="0 0 40 32" aria-hidden="true"><path d="M5 25C7 11 17 3 27 5c6 1 9 7 9 13-4-5-7-5-9-4l4 11z" fill="#c92a32"/><rect x="2" y="23" width="32" height="7" rx="3.5" fill="#fff" stroke="#d3e1d9"/><circle cx="35" cy="19" r="4.5" fill="#fff" stroke="#d3e1d9"/></svg>');
   }
 
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 9; i++) {
     const bicho = crear('span', 'navidad-luciernaga');
     bicho.style.left = Math.random() * 94 + 'vw';
     bicho.style.top = 15 + Math.random() * 80 + 'vh';
