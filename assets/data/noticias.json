@@ -152,5 +152,28 @@
     "video": "",
     "fecha": "2026-12-15",
     "autor": "Angel Arregui · Selva Viva Digital"
+  },
+  {
+    "id": "convocatoria-junta-cantonal-proteccion-derechos-loreto",
+    "categoria": "Consejo de Protección de Derechos",
+    "colorCategoria": "rio",
+    "formato": "Noticia Local",
+    "colorFormato": "ambar",
+    "destacada": false,
+    "titulo": "Convocatoria abierta para integrar la Junta Cantonal de Protección de Derechos de Loreto",
+    "resumen": "Profesionales en Derecho, Psicología Clínica y Trabajo Social pueden postular hasta este martes 29 de diciembre de 2026. El proceso es gratuito.",
+    "cuerpo": [
+      "El Consejo Cantonal de Protección de Derechos de Loreto invita a las y los profesionales a participar en el <strong>Concurso de Méritos y Oposición</strong> para la selección de los miembros principales y suplentes de la Junta Cantonal de Protección de Derechos de Loreto.",
+      "<strong>Perfiles requeridos:</strong> Derecho, Psicología Clínica y Trabajo Social. El lugar de trabajo es Loreto, provincia de Orellana.",
+      "<strong>Recepción de postulaciones:</strong> hasta este martes 29 de diciembre de 2026, en horario de 07h30 a 16h30.",
+      "<strong>Información:</strong> correo ccpdl.2022@gmail.com, teléfono 062892631 o celular 0939677715.",
+      "Todo el proceso es completamente gratuito.",
+      "La convocatoria la suscribe la Lcda. Magali Pacheco, presidenta del Consejo Cantonal de Protección de Derechos de Loreto."
+    ],
+    "imagen": "assets/img/noticias/convocatoria-junta-cantonal-loreto.jpg",
+    "imagenCompleta": true,
+    "video": "",
+    "fecha": "2026-12-21",
+    "autor": "Angel Arregui · Selva Viva Digital"
   }
 ]
