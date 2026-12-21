@@ -1011,8 +1011,6 @@ a:hover { color: var(--hoja); text-decoration: underline; }
 .destacada__media--video, .hero-carrusel__slide.es-video a { position: relative; overflow: hidden; }
 .destacada__media--video { min-height: 300px; }
 .destacada__media--video img { position: absolute; inset: 0; min-height: 0; }
-.hero-carrusel__slide.es-video::before { display: none; }
-.hero-carrusel__slide.es-video img { object-fit: cover; }
 .play-badge {
   position: absolute;
   z-index: 2;
@@ -1256,3 +1254,22 @@ a:hover > .play-badge { transform: scale(1.08); }
 /* Comunicados y afiches: la imagen se ve completa, sin recortes */
 .tarjeta__media--completa img { object-fit: contain; }
 .articulo-hero__media--completa img { aspect-ratio: auto; height: auto; max-width: 640px; margin: 0 auto; display: block; }
+
+/* =========================================================
+   Portada: carrusel más grande y recuadro de texto más angosto
+   ========================================================= */
+.hero-video__grid--portada { max-width: 1320px; grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.75fr); gap: 30px; }
+.hero-video__grid--portada .hero-carrusel { padding-bottom: 0; aspect-ratio: 4 / 3; max-height: max(360px, calc(100vh - 110px)); }
+@media (min-width: 901px) {
+  .hero-video__grid--portada .hero-carrusel__puntos { left: auto; right: 14px; transform: none; }
+}
+.hero-video__grid--portada .hero-video__texto { gap: 14px; }
+.hero-video__grid--portada .hero-video__texto h1 { font-size: clamp(1.8rem, 2.7vw, 2.5rem); }
+.hero-video__grid--portada .hero-video__texto p { font-size: 1.05rem; }
+@media (max-width: 900px) {
+  .hero-video__grid--portada { grid-template-columns: minmax(0, 1fr); }
+  .hero-video__grid--portada .hero-carrusel { max-height: none; }
+}
+@media (max-width: 620px) {
+  .hero-video__grid--portada .hero-carrusel { aspect-ratio: 1 / 1; }
+}
