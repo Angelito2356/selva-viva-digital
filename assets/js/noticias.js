@@ -15,14 +15,20 @@ const MESES = [
 ];
 
 // Orden y títulos de las secciones por formato en portada y archivo.
-const FORMATOS_ORDEN = ['Reportaje', 'Entrevista', 'Cobertura', 'Noticia Local', 'Producción Audiovisual', 'Reporte en vivo'];
+const FORMATOS_ORDEN = ['Reportaje', 'Entrevista', 'Cobertura', 'Noticia Local', 'Producción Audiovisual', 'Reporte en vivo', 'Ecuador', 'Mundo'];
+
+// Secciones que siempre aparecen en los filtros, aunque todavía no tengan notas.
+// Para publicar en ellas: "formato": "Ecuador" o "Mundo" en noticias.json.
+const SECCIONES_FIJAS = ['Ecuador', 'Mundo'];
 const FORMATO_TITULO = {
   'Reportaje': 'Reportajes',
   'Entrevista': 'Entrevistas',
   'Cobertura': 'Coberturas',
   'Noticia Local': 'Noticias Locales',
   'Producción Audiovisual': 'Producción Audiovisual',
-  'Reporte en vivo': 'Reportes en vivo'
+  'Reporte en vivo': 'Reportes en vivo',
+  'Ecuador': 'Ecuador',
+  'Mundo': 'Mundo'
 };
 const FORMATO_SLUG = {
   'Reportaje': 'reportaje',
@@ -163,7 +169,23 @@ function iniciarInicio(noticias) {
   if (seccionesEl) {
     // Una sola cuadrícula con el resto de las notas (hasta 6), cada una con su
     // etiqueta de formato. Con pocas notas se ve completa; al crecer, se llena sola.
-    const resto = noticias.filter((n) => n.id !== destacada.id).slice(0, 6);
+    const otras = noticias.filter((n) => n.id !== destacada.id);
+    const resto = otras.filter((n) => !SECCIONES_FIJAS.includes(n.formato)).slice(0, 6);
+
+    // Ecuador y Mundo: cada una con su bloque, que aparece cuando tiene notas.
+    const bloquesFijos = SECCIONES_FIJAS.map((seccion) => {
+      const lista = otras.filter((n) => n.formato === seccion).slice(0, 3);
+      if (!lista.length) return '';
+      return `
+        <section class="seccion-canal contenedor" id="${seccion.toLowerCase()}">
+          <div class="seccion-canal__cabecera">
+            <div class="seccion-canal__titulo"><h2>${seccion}</h2></div>
+            <a class="ver-todas" href="noticias.html?formato=${seccion}">Ver todas →</a>
+          </div>
+          <div class="grid-tarjetas">${lista.map((n) => tarjetaHTML(n, { media: true })).join('')}</div>
+        </section>
+      `;
+    }).join('');
 
     seccionesEl.innerHTML = resto.length
       ? `
@@ -176,6 +198,7 @@ function iniciarInicio(noticias) {
         </section>
       `
       : '';
+    seccionesEl.innerHTML += bloquesFijos;
   }
 }
 
@@ -194,7 +217,7 @@ function iniciarPaginaNoticias(noticias) {
     return;
   }
 
-  const formatosPresentes = FORMATOS_ORDEN.filter((f) => noticias.some((n) => n.formato === f));
+  const formatosPresentes = FORMATOS_ORDEN.filter((f) => SECCIONES_FIJAS.includes(f) || noticias.some((n) => n.formato === f));
   const params = new URLSearchParams(window.location.search);
   const formatoParam = params.get('formato');
   const formatoInicial = formatoParam && formatosPresentes.includes(formatoParam) ? formatoParam : 'Todas';
@@ -214,7 +237,7 @@ function iniciarPaginaNoticias(noticias) {
     const lista = formato === 'Todas' ? noticias : noticias.filter((n) => n.formato === formato);
     gridEl.innerHTML = lista.length
       ? lista.map((n) => tarjetaHTML(n, { media: true })).join('')
-      : '<p class="estado-vacio">No hay noticias en este formato todavía.</p>';
+      : `<p class="estado-vacio">${SECCIONES_FIJAS.includes(formato) ? `Muy pronto publicaremos noticias en la sección ${formato}.` : 'No hay noticias en este formato todavía.'}</p>`;
   }
 
   filtrosEl.addEventListener('click', (ev) => {
@@ -279,6 +302,7 @@ function iniciarReportaje(noticias) {
       <div class="articulo__cuerpo">
         ${noticia.cuerpo.map((p) => `<p>${p}</p>`).join('')}
       </div>
+      ${noticia.fuente ? `<p>Fuente: <a href="${noticia.fuente.url}" target="_blank" rel="noopener">${noticia.fuente.nombre}</a></p>` : ''}
       ${noticia.enlaceVideo ? `<p class="articulo__video-cta"><a class="btn btn-primario" href="${noticia.enlaceVideo}" target="_blank" rel="noopener">Ver video en Facebook</a></p>` : ''}
       <div class="compartir">
         <span>Compartir:</span>
