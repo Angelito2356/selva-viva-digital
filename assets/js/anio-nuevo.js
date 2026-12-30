@@ -9,11 +9,11 @@
   .anio-luces i { width: 7px; height: 7px; margin-top: 3px; border-radius: 50%; background: #ffd66b; box-shadow: 0 0 9px 2px #ffd66b;
     animation: anio-titilar 2s ease-in-out infinite; }
   @keyframes anio-titilar { 50% { opacity: .35; box-shadow: none; } }
-  .anio-saludo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    height: clamp(150px, 17vw, 220px); padding: 0 16px; text-align: center; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, .9);
-    background: url("assets/img/anio-nuevo-franja.svg") center bottom / cover no-repeat; }
-  .anio-saludo b { font-size: clamp(1.7rem, 4.6vw, 3rem); font-weight: 800; line-height: 1.05; color: #ffe08a; }
-  .anio-saludo span { font-weight: 700; font-size: clamp(.95rem, 1.8vw, 1.2rem); }
+  .anio-saludo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    height: clamp(72px, 11vh, 130px); padding: 0 16px; text-align: center; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, .9);
+    background: #092a35 url("assets/img/anio-nuevo-franja.svg?v=2") center bottom / auto 100% repeat-x; }
+  .anio-saludo b { font-size: clamp(1.4rem, min(4.6vw, 4.6vh), 2.6rem); font-weight: 800; line-height: 1.05; color: #ffe08a; }
+  .anio-saludo span { font-weight: 700; font-size: clamp(.85rem, min(3.6vw, 1.9vh), 1.1rem); }
   .anio-confeti { position: fixed; top: -14px; z-index: 80; width: 7px; height: 11px; pointer-events: none; opacity: .85;
     animation: anio-caer var(--t) linear infinite; }
   @keyframes anio-caer { to { transform: translate(40px, 105vh) rotate(540deg); } }
