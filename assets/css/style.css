@@ -1256,19 +1256,45 @@ a:hover > .play-badge { transform: scale(1.08); }
 .articulo-hero__media--completa img { aspect-ratio: auto; height: auto; max-width: 640px; margin: 0 auto; display: block; }
 
 /* =========================================================
-   Portada: carrusel más grande y recuadro de texto más angosto
+   Portada: todo visible en la primera pantalla y centrado
+   --sobre-portada (alto de lo que va encima) lo mide hero-carrusel.js
    ========================================================= */
-.hero-video__grid--portada { max-width: 1320px; grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.75fr); gap: 30px; }
-.hero-video__grid--portada .hero-carrusel { padding-bottom: 0; aspect-ratio: 4 / 3; max-height: max(360px, calc(100vh - 110px)); }
+.hero-video__grid--portada { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; }
+.hero-video__grid--portada .hero-carrusel { padding-bottom: 0; aspect-ratio: 16 / 9; }
+.hero-video__grid--portada .hero-video__texto { gap: 14px; justify-content: center; }
+.hero-video__grid--portada .hero-video__texto .badge-vivo { align-self: flex-start; }
+.hero-video__grid--portada .hero-video__texto h1 { font-size: clamp(1.6rem, 2.2vw, 2.4rem); }
+.hero-video__grid--portada .hero-video__texto p { font-size: 1.02rem; }
+
+/* La miniatura del video llena su diapositiva y queda centrada */
+.hero-carrusel__slide.es-video[data-tipo="imagen"] a { position: absolute; inset: 0; }
+
 @media (min-width: 901px) {
+  .hero-video--portada { padding: 16px 0 12px; }
+  .hero-video--portada .contenedor { max-width: 1500px; }
+  .hero-video__grid--portada {
+    --alto-portada: max(300px, calc(100vh - var(--sobre-portada, 330px) - 92px));
+    grid-template-columns: minmax(0, calc(var(--alto-portada) * 16 / 9)) minmax(300px, 400px);
+    justify-content: center;
+    align-items: stretch;
+  }
+  .hero-video__grid--portada .hero-carrusel { align-self: center; }
+  .hero-video--portada .categorias-pill { justify-content: center; gap: 8px; padding: 12px 0 0; }
+  .hero-video--portada .pildora { padding: 7px 14px; font-size: 0.84rem; }
   .hero-video__grid--portada .hero-carrusel__puntos { left: auto; right: 14px; transform: none; }
 }
-.hero-video__grid--portada .hero-video__texto { gap: 14px; }
-.hero-video__grid--portada .hero-video__texto h1 { font-size: clamp(1.8rem, 2.7vw, 2.5rem); }
-.hero-video__grid--portada .hero-video__texto p { font-size: 1.05rem; }
+@media (min-width: 901px) and (max-height: 760px) {
+  .topbar .contenedor { padding-top: 4px; padding-bottom: 4px; }
+  .nav .contenedor { padding-top: 5px; padding-bottom: 5px; }
+  .nav__marca img { height: 36px; }
+  .hero-video__grid--portada .hero-video__texto { gap: 8px; }
+  .hero-video__grid--portada .hero-video__texto h1 { font-size: 1.45rem; }
+  .hero-video__grid--portada .hero-video__texto p { font-size: 0.9rem; line-height: 1.4; }
+  .hero-video__grid--portada .hero-video__texto .btn { padding-top: 8px; padding-bottom: 8px; font-size: 0.85rem; }
+}
 @media (max-width: 900px) {
-  .hero-video__grid--portada { grid-template-columns: minmax(0, 1fr); }
-  .hero-video__grid--portada .hero-carrusel { max-height: none; }
+  .hero-video--portada { padding-top: 16px; }
+  .hero-video__grid--portada { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
 @media (max-width: 620px) {
   .hero-video__grid--portada .hero-carrusel { aspect-ratio: 1 / 1; }

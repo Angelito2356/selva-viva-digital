@@ -56,3 +56,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   iniciarAutoplay();
 });
+
+// Mide cuánto ocupa lo que está encima de la portada (barra, menú, franja y titulares)
+// para que el carrusel y el texto quepan en la primera pantalla.
+document.addEventListener('DOMContentLoaded', () => {
+  const portada = document.querySelector('.hero-video--portada');
+  if (!portada) return;
+  const medir = () => document.documentElement.style.setProperty('--sobre-portada', `${portada.offsetTop}px`);
+  medir();
+  window.addEventListener('load', medir);
+  window.addEventListener('resize', medir);
+  if ('ResizeObserver' in window) new ResizeObserver(medir).observe(document.body);
+});
